@@ -21,7 +21,7 @@
     &nbsp;·&nbsp;
     <a href="#开放数据">开放数据</a>
     &nbsp;·&nbsp;
-    <a href="https://github.com/lukaizj/prompt-gallery/releases/tag/originals-2026-12-24">原图 Release</a>
+    <a href="https://github.com/lukaizj/prompt-gallery/releases">原图 Release</a>
     &nbsp;·&nbsp;
     <a href="#交流支持-contact">交流支持</a>
   </p>
@@ -91,7 +91,7 @@
 | [`data/by-category/`](data/by-category/) | 精选原库按大类拆分的独立 JSON（如 `poster.json`、`styles.json`、`product.json`） |
 | [`data/catalog.csv`](data/catalog.csv) | 全量 27,035 条轻量目录清单（标题、分类、模型、日期等），适合表格检索与统计 |
 | [`items/`](items/) | 精选原库 7,563 条按 ID 拆分的单条 `.json` 与 `.txt` 纯文本提示词 |
-| [原图 Release](https://github.com/lukaizj/prompt-gallery/releases/tag/originals-2026-12-24) | 精选原库完整高分辨率原图归档（在线页面默认加载 WebP 缩略图以保证速度） |
+| [原图 Release（全量 27,035 张）](https://github.com/lukaizj/prompt-gallery/releases) | 全库完整高分辨率原图归档（[第一期 7,563 张](https://github.com/lukaizj/prompt-gallery/releases/tag/originals-2026-12-24) + [第二期 19,472 张](https://github.com/lukaizj/prompt-gallery/releases/tag/originals-2026-12-29)，含 SHA256 校验） |
 
 ## 本地运行
 

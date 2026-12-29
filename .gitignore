@@ -8,4 +8,6 @@ images/*.jpg
 images/*.jpeg
 images/*.webp
 images/extra/
+images/opennana-originals/
+dist-release/
 !images/fa-*
