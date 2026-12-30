@@ -1,34 +1,20 @@
 {
- "total": 27035,
- "curatedTotal": 7563,
- "opennanaTotal": 19472,
- "withPrompt": 27034,
- "promptChars": 22391496,
- "categories": {
-  "人像写真": 11135,
-  "动漫二次元": 1875,
-  "海报设计": 4290,
-  "性感写真": 1539,
-  "随手拍": 2085,
-  "插画艺术": 1976,
-  "其他": 2376,
-  "产品电商": 763,
-  "车辆机械": 235,
-  "游戏": 179,
-  "建筑空间": 246,
-  "画风图鉴": 32,
-  "修图编辑": 82,
-  "自然风景": 222
- },
- "subcategories": 100,
- "images": {
-  "main": 7563,
-  "thumbs": 7563,
-  "extra": 2492,
-  "extraThumbs": 2681,
-  "extraMissing": 189,
-  "remoteMain": 19472,
-  "remoteThumbs": 19472,
-  "importedLocalCovers": 60
- }
+  "total": 27036,
+  "curatedTotal": 7564,
+  "opennanaTotal": 19472,
+  "withPrompt": 27034,
+  "promptChars": 22391496,
+  "categories": 14,
+  "subcategories": 100,
+  "images": {
+    "main": 7563,
+    "thumbs": 7563,
+    "extra": 2492,
+    "extraThumbs": 2681,
+    "extraMissing": 189,
+    "remoteMain": 19472,
+    "remoteThumbs": 19472,
+    "importedLocalCovers": 60
+  },
+  "updatedAt": "2026-12-29T08:40:16.050Z"
 }

@@ -1,519 +1,503 @@
 {
- "total": 27035,
- "curatedTotal": 7563,
- "opennanaTotal": 19472,
- "categories": [
-  {
-   "name": "人像写真",
-   "count": 11135,
-   "curatedCount": 2581,
-   "subcategories": [
+  "total": 27036,
+  "categories": [
     {
-     "name": "纯人物摄影",
-     "count": 4558
+      "name": "人像写真",
+      "count": 11135,
+      "curatedCount": 2581,
+      "subcategories": [
+        {
+          "name": "纯人物摄影",
+          "count": 4558
+        },
+        {
+          "name": "时尚人像",
+          "count": 3307
+        },
+        {
+          "name": "高端女性杂志",
+          "count": 1870
+        },
+        {
+          "name": "古风女生",
+          "count": 516
+        },
+        {
+          "name": "男性",
+          "count": 227
+        },
+        {
+          "name": "情侣合照",
+          "count": 216
+        },
+        {
+          "name": "真人日漫",
+          "count": 137
+        },
+        {
+          "name": "高端男性杂志",
+          "count": 121
+        },
+        {
+          "name": "多人合照",
+          "count": 89
+        },
+        {
+          "name": "时尚摄影",
+          "count": 42
+        },
+        {
+          "name": "人物背景",
+          "count": 35
+        },
+        {
+          "name": "证件照",
+          "count": 17
+        }
+      ]
     },
     {
-     "name": "时尚人像",
-     "count": 3307
+      "name": "海报设计",
+      "count": 4290,
+      "curatedCount": 1066,
+      "subcategories": [
+        {
+          "name": "创意海报",
+          "count": 962
+        },
+        {
+          "name": "9宫格",
+          "count": 926
+        },
+        {
+          "name": "城市海报",
+          "count": 389
+        },
+        {
+          "name": "艺术女性海报",
+          "count": 306
+        },
+        {
+          "name": "文字+人物海报",
+          "count": 285
+        },
+        {
+          "name": "东方文字海报",
+          "count": 273
+        },
+        {
+          "name": "电影封面",
+          "count": 245
+        },
+        {
+          "name": "商业海报",
+          "count": 239
+        },
+        {
+          "name": "体育海报",
+          "count": 215
+        },
+        {
+          "name": "饮料甜品海报",
+          "count": 157
+        },
+        {
+          "name": "信息图与卡片",
+          "count": 130
+        },
+        {
+          "name": "新媒体海报",
+          "count": 90
+        },
+        {
+          "name": "多文字海报",
+          "count": 57
+        },
+        {
+          "name": "运动海报",
+          "count": 16
+        }
+      ]
     },
     {
-     "name": "高端女性杂志",
-     "count": 1870
+      "name": "动漫二次元",
+      "count": 1875,
+      "curatedCount": 1414,
+      "subcategories": [
+        {
+          "name": "动漫插画",
+          "count": 399
+        },
+        {
+          "name": "可爱动漫",
+          "count": 390
+        },
+        {
+          "name": "角色板or三视图",
+          "count": 265
+        },
+        {
+          "name": "动漫or二次元",
+          "count": 250
+        },
+        {
+          "name": "日漫艺术创作",
+          "count": 171
+        },
+        {
+          "name": "其他动漫",
+          "count": 125
+        },
+        {
+          "name": "动漫个人海报",
+          "count": 123
+        },
+        {
+          "name": "动漫",
+          "count": 78
+        },
+        {
+          "name": "复古动漫",
+          "count": 50
+        },
+        {
+          "name": "二次元动漫美女",
+          "count": 24
+        }
+      ]
     },
     {
-     "name": "古风女生",
-     "count": 516
+      "name": "随手拍",
+      "count": 2085,
+      "curatedCount": 557,
+      "subcategories": [
+        {
+          "name": "随手拍",
+          "count": 2085
+        }
+      ]
     },
     {
-     "name": "男性",
-     "count": 227
+      "name": "插画艺术",
+      "count": 1976,
+      "curatedCount": 465,
+      "subcategories": [
+        {
+          "name": "3D微缩与盲盒",
+          "count": 442
+        },
+        {
+          "name": "治愈风格",
+          "count": 300
+        },
+        {
+          "name": "油画or水彩",
+          "count": 203
+        },
+        {
+          "name": "超现实艺术",
+          "count": 176
+        },
+        {
+          "name": "涂鸦画",
+          "count": 172
+        },
+        {
+          "name": "手绘标注",
+          "count": 156
+        },
+        {
+          "name": "漫画",
+          "count": 131
+        },
+        {
+          "name": "手工剪纸",
+          "count": 125
+        },
+        {
+          "name": "中国古代",
+          "count": 86
+        },
+        {
+          "name": "人or物拆解",
+          "count": 46
+        },
+        {
+          "name": "极简女生插画",
+          "count": 31
+        },
+        {
+          "name": "手绘人物涂鸦插画",
+          "count": 28
+        },
+        {
+          "name": "书画作品",
+          "count": 19
+        },
+        {
+          "name": "复古报纸",
+          "count": 18
+        },
+        {
+          "name": "涂鸦影子",
+          "count": 14
+        },
+        {
+          "name": "撕纸照片框",
+          "count": 12
+        },
+        {
+          "name": "构成主义",
+          "count": 10
+        },
+        {
+          "name": "动漫插画",
+          "count": 7
+        }
+      ]
     },
     {
-     "name": "情侣合照",
-     "count": 216
+      "name": "性感写真",
+      "count": 1540,
+      "curatedCount": 854,
+      "subcategories": [
+        {
+          "name": "大凶美女",
+          "count": 724
+        },
+        {
+          "name": "不漏诱惑",
+          "count": 551
+        },
+        {
+          "name": "多图大凶",
+          "count": 104
+        },
+        {
+          "name": "二次元大凶美女",
+          "count": 76
+        },
+        {
+          "name": "古风大凶美女",
+          "count": 75
+        },
+        {
+          "name": "媚眼诱惑",
+          "count": 10
+        }
+      ]
     },
     {
-     "name": "真人日漫",
-     "count": 137
+      "name": "产品电商",
+      "count": 763,
+      "curatedCount": 137,
+      "subcategories": [
+        {
+          "name": "美食产品海报",
+          "count": 317
+        },
+        {
+          "name": "女性产品海报",
+          "count": 212
+        },
+        {
+          "name": "商品与静物",
+          "count": 140
+        },
+        {
+          "name": "电子产品海报",
+          "count": 60
+        },
+        {
+          "name": "手办与周边",
+          "count": 23
+        },
+        {
+          "name": "冰箱贴",
+          "count": 8
+        },
+        {
+          "name": "餐饮产品设计",
+          "count": 3
+        }
+      ]
     },
     {
-     "name": "高端男性杂志",
-     "count": 121
+      "name": "自然风景",
+      "count": 222,
+      "curatedCount": 0,
+      "subcategories": [
+        {
+          "name": "自然风光",
+          "count": 170
+        },
+        {
+          "name": "城市夜景",
+          "count": 26
+        },
+        {
+          "name": "奇幻景观",
+          "count": 26
+        }
+      ]
     },
     {
-     "name": "多人合照",
-     "count": 89
+      "name": "建筑空间",
+      "count": 246,
+      "curatedCount": 64,
+      "subcategories": [
+        {
+          "name": "建筑or空间",
+          "count": 246
+        }
+      ]
     },
     {
-     "name": "时尚摄影",
-     "count": 42
+      "name": "车辆机械",
+      "count": 235,
+      "curatedCount": 107,
+      "subcategories": [
+        {
+          "name": "车",
+          "count": 176
+        },
+        {
+          "name": "3D",
+          "count": 41
+        },
+        {
+          "name": "汽车拆解",
+          "count": 18
+        }
+      ]
     },
     {
-     "name": "人物背景",
-     "count": 35
+      "name": "修图编辑",
+      "count": 82,
+      "curatedCount": 0,
+      "subcategories": [
+        {
+          "name": "人像修图",
+          "count": 41
+        },
+        {
+          "name": "图生图与换装",
+          "count": 27
+        },
+        {
+          "name": "风格转绘",
+          "count": 9
+        },
+        {
+          "name": "场景替换",
+          "count": 5
+        }
+      ]
     },
     {
-     "name": "证件照",
-     "count": 17
+      "name": "游戏",
+      "count": 179,
+      "curatedCount": 88,
+      "subcategories": [
+        {
+          "name": "游戏",
+          "count": 103
+        },
+        {
+          "name": "原神",
+          "count": 35
+        },
+        {
+          "name": "英雄联盟",
+          "count": 17
+        },
+        {
+          "name": "卡牌栅格",
+          "count": 14
+        },
+        {
+          "name": "高达",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "name": "画风图鉴",
+      "count": 32,
+      "curatedCount": 32,
+      "subcategories": [
+        {
+          "name": "二维动画",
+          "count": 10
+        },
+        {
+          "name": "绘画插画",
+          "count": 9
+        },
+        {
+          "name": "风格化 3D",
+          "count": 5
+        },
+        {
+          "name": "手工定格",
+          "count": 4
+        },
+        {
+          "name": "奇幻影像",
+          "count": 3
+        },
+        {
+          "name": "混合媒介",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "其他",
+      "count": 2376,
+      "curatedCount": 199,
+      "subcategories": [
+        {
+          "name": "其他/未归类",
+          "count": 2019
+        },
+        {
+          "name": "表情包",
+          "count": 86
+        },
+        {
+          "name": "动物",
+          "count": 86
+        },
+        {
+          "name": "直播画面",
+          "count": 71
+        },
+        {
+          "name": "logo",
+          "count": 58
+        },
+        {
+          "name": "手写体",
+          "count": 19
+        },
+        {
+          "name": "搞怪",
+          "count": 15
+        },
+        {
+          "name": "旅游攻略",
+          "count": 11
+        },
+        {
+          "name": "腿比命长系列",
+          "count": 7
+        },
+        {
+          "name": "美甲",
+          "count": 4
+        }
+      ]
     }
-   ],
-   "description": "时尚写真、杂志封面、棚拍胶片、古风人像、证件照、情侣婚礼、男性人像等"
-  },
-  {
-   "name": "海报设计",
-   "count": 4290,
-   "curatedCount": 1066,
-   "subcategories": [
-    {
-     "name": "创意海报",
-     "count": 962
-    },
-    {
-     "name": "9宫格",
-     "count": 926
-    },
-    {
-     "name": "城市海报",
-     "count": 389
-    },
-    {
-     "name": "艺术女性海报",
-     "count": 306
-    },
-    {
-     "name": "文字+人物海报",
-     "count": 285
-    },
-    {
-     "name": "东方文字海报",
-     "count": 273
-    },
-    {
-     "name": "电影封面",
-     "count": 245
-    },
-    {
-     "name": "商业海报",
-     "count": 239
-    },
-    {
-     "name": "体育海报",
-     "count": 215
-    },
-    {
-     "name": "饮料甜品海报",
-     "count": 157
-    },
-    {
-     "name": "信息图与卡片",
-     "count": 130
-    },
-    {
-     "name": "新媒体海报",
-     "count": 90
-    },
-    {
-     "name": "多文字海报",
-     "count": 57
-    },
-    {
-     "name": "运动海报",
-     "count": 16
-    }
-   ],
-   "description": "城市旅行、文字排版、体育、饮品甜品、电影海报、运营物料等"
-  },
-  {
-   "name": "动漫二次元",
-   "count": 1875,
-   "curatedCount": 1414,
-   "subcategories": [
-    {
-     "name": "动漫插画",
-     "count": 399
-    },
-    {
-     "name": "可爱动漫",
-     "count": 390
-    },
-    {
-     "name": "角色板or三视图",
-     "count": 265
-    },
-    {
-     "name": "动漫or二次元",
-     "count": 250
-    },
-    {
-     "name": "日漫艺术创作",
-     "count": 171
-    },
-    {
-     "name": "其他动漫",
-     "count": 125
-    },
-    {
-     "name": "动漫个人海报",
-     "count": 123
-    },
-    {
-     "name": "动漫",
-     "count": 78
-    },
-    {
-     "name": "复古动漫",
-     "count": 50
-    },
-    {
-     "name": "二次元动漫美女",
-     "count": 24
-    }
-   ],
-   "description": "动漫插画、可爱向、角色设定图、动漫角色海报等"
-  },
-  {
-   "name": "随手拍",
-   "count": 2085,
-   "curatedCount": 557,
-   "subcategories": [
-    {
-     "name": "随手拍",
-     "count": 2085
-    }
-   ],
-   "description": "生活抓拍风"
-  },
-  {
-   "name": "插画艺术",
-   "count": 1976,
-   "curatedCount": 465,
-   "subcategories": [
-    {
-     "name": "3D微缩与盲盒",
-     "count": 442
-    },
-    {
-     "name": "治愈风格",
-     "count": 300
-    },
-    {
-     "name": "油画or水彩",
-     "count": 203
-    },
-    {
-     "name": "超现实艺术",
-     "count": 176
-    },
-    {
-     "name": "涂鸦画",
-     "count": 172
-    },
-    {
-     "name": "手绘标注",
-     "count": 156
-    },
-    {
-     "name": "漫画",
-     "count": 131
-    },
-    {
-     "name": "手工剪纸",
-     "count": 125
-    },
-    {
-     "name": "中国古代",
-     "count": 86
-    },
-    {
-     "name": "人or物拆解",
-     "count": 46
-    },
-    {
-     "name": "极简女生插画",
-     "count": 31
-    },
-    {
-     "name": "手绘人物涂鸦插画",
-     "count": 28
-    },
-    {
-     "name": "书画作品",
-     "count": 19
-    },
-    {
-     "name": "复古报纸",
-     "count": 18
-    },
-    {
-     "name": "涂鸦影子",
-     "count": 14
-    },
-    {
-     "name": "撕纸照片框",
-     "count": 12
-    },
-    {
-     "name": "构成主义",
-     "count": 10
-    },
-    {
-     "name": "动漫插画",
-     "count": 7
-    }
-   ],
-   "description": "手绘标注、涂鸦、治愈系、纸艺、拆解图、国风等"
-  },
-  {
-   "name": "性感写真",
-   "count": 1539,
-   "curatedCount": 853,
-   "subcategories": [
-    {
-     "name": "大凶美女",
-     "count": 723
-    },
-    {
-     "name": "不漏诱惑",
-     "count": 551
-    },
-    {
-     "name": "多图大凶",
-     "count": 104
-    },
-    {
-     "name": "二次元大凶美女",
-     "count": 76
-    },
-    {
-     "name": "古风大凶美女",
-     "count": 75
-    },
-    {
-     "name": "媚眼诱惑",
-     "count": 10
-    }
-   ],
-   "description": "性感风格人像与相关衍生"
-  },
-  {
-   "name": "产品电商",
-   "count": 763,
-   "curatedCount": 137,
-   "subcategories": [
-    {
-     "name": "美食产品海报",
-     "count": 317
-    },
-    {
-     "name": "女性产品海报",
-     "count": 212
-    },
-    {
-     "name": "商品与静物",
-     "count": 140
-    },
-    {
-     "name": "电子产品海报",
-     "count": 60
-    },
-    {
-     "name": "手办与周边",
-     "count": 23
-    },
-    {
-     "name": "冰箱贴",
-     "count": 8
-    },
-    {
-     "name": "餐饮产品设计",
-     "count": 3
-    }
-   ],
-   "description": "餐饮、美妆个护、3C 数码、文创周边等"
-  },
-  {
-   "name": "自然风景",
-   "count": 222,
-   "curatedCount": 0,
-   "subcategories": [
-    {
-     "name": "自然风光",
-     "count": 170
-    },
-    {
-     "name": "城市夜景",
-     "count": 26
-    },
-    {
-     "name": "奇幻景观",
-     "count": 26
-    }
-   ],
-   "description": "山川湖海、日落星空、城市夜景、天气氛围与奇幻自然景观"
-  },
-  {
-   "name": "建筑空间",
-   "count": 246,
-   "curatedCount": 64,
-   "subcategories": [
-    {
-     "name": "建筑or空间",
-     "count": 246
-    }
-   ],
-   "description": "建筑、室内、空间场景"
-  },
-  {
-   "name": "车辆机械",
-   "count": 235,
-   "curatedCount": 107,
-   "subcategories": [
-    {
-     "name": "车",
-     "count": 176
-    },
-    {
-     "name": "3D",
-     "count": 41
-    },
-    {
-     "name": "汽车拆解",
-     "count": 18
-    }
-   ],
-   "description": "汽车、3D 渲染、拆解图等"
-  },
-  {
-   "name": "修图编辑",
-   "count": 82,
-   "curatedCount": 0,
-   "subcategories": [
-    {
-     "name": "人像修图",
-     "count": 41
-    },
-    {
-     "name": "图生图与换装",
-     "count": 27
-    },
-    {
-     "name": "风格转绘",
-     "count": 9
-    },
-    {
-     "name": "场景替换",
-     "count": 5
-    }
-   ],
-   "description": "老照片修复、高清还原、图生图换装、换背景与风格转绘指令"
-  },
-  {
-   "name": "游戏",
-   "count": 179,
-   "curatedCount": 88,
-   "subcategories": [
-    {
-     "name": "游戏",
-     "count": 103
-    },
-    {
-     "name": "原神",
-     "count": 35
-    },
-    {
-     "name": "英雄联盟",
-     "count": 17
-    },
-    {
-     "name": "卡牌栅格",
-     "count": 14
-    },
-    {
-     "name": "高达",
-     "count": 10
-    }
-   ],
-   "description": "游戏视觉、IP 角色、机甲、卡牌等"
-  },
-  {
-   "name": "画风图鉴",
-   "count": 32,
-   "curatedCount": 32,
-   "subcategories": [
-    {
-     "name": "二维动画",
-     "count": 10
-    },
-    {
-     "name": "绘画插画",
-     "count": 9
-    },
-    {
-     "name": "风格化 3D",
-     "count": 5
-    },
-    {
-     "name": "手工定格",
-     "count": 4
-    },
-    {
-     "name": "奇幻影像",
-     "count": 3
-    },
-    {
-     "name": "混合媒介",
-     "count": 1
-    }
-   ],
-   "description": "AI 视频画风图鉴：绘画插画、二维动画、手工定格、奇幻影像、风格化 3D、混合媒介，含风格 / 画面 / 视频 / 负面提示词"
-  },
-  {
-   "name": "其他",
-   "count": 2376,
-   "curatedCount": 199,
-   "subcategories": [
-    {
-     "name": "其他/未归类",
-     "count": 2019
-    },
-    {
-     "name": "表情包",
-     "count": 86
-    },
-    {
-     "name": "动物",
-     "count": 86
-    },
-    {
-     "name": "直播画面",
-     "count": 71
-    },
-    {
-     "name": "logo",
-     "count": 58
-    },
-    {
-     "name": "手写体",
-     "count": 19
-    },
-    {
-     "name": "搞怪",
-     "count": 15
-    },
-    {
-     "name": "旅游攻略",
-     "count": 11
-    },
-    {
-     "name": "腿比命长系列",
-     "count": 7
-    },
-    {
-     "name": "美甲",
-     "count": 4
-    }
-   ],
-   "description": "直播 UI、表情包、动物、Logo、字体设计等"
-  }
- ]
+  ]
 }
