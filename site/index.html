@@ -200,7 +200,11 @@ select:hover{border-color:var(--line-2)}
 .results{font:11px/1.4 var(--mono);letter-spacing:.05em;color:var(--fg-2);white-space:nowrap}
 .listbar-line{flex:1;min-width:20px;height:1px;background:var(--line-soft)}
 .listbar-note{font:10px/1 var(--mono);letter-spacing:.12em;color:var(--fg-3);white-space:nowrap}
-.listbar-acts{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+.listbar-acts{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;flex-wrap:wrap}
+.sort-seg{display:inline-flex;align-items:center;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.sort-seg-btn{height:24px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--fg-3);font:11px/1 var(--sans);letter-spacing:.02em;white-space:nowrap;transition:color .16s,background .16s}
+.sort-seg-btn:hover{color:var(--fg)}
+.sort-seg-btn.is-active{background:oklch(0.80 0.075 80 / .18);color:var(--accent-2);font-weight:600}
 .sort-btn{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--fg-2);font:11px/1 var(--sans);letter-spacing:.02em;white-space:nowrap;transition:border-color .18s,color .18s,background .18s}
 .sort-btn:hover{border-color:var(--accent);color:var(--accent)}
 .sort-btn.is-active{border-color:oklch(0.80 0.075 80 / .45);color:var(--accent-2);background:oklch(0.80 0.075 80 / .08)}
@@ -217,9 +221,10 @@ select:hover{border-color:var(--line-2)}
 .media.is-loaded::before{animation:none;opacity:0}
 .media::after{content:"";position:absolute;left:0;right:0;bottom:0;top:48%;z-index:2;background:linear-gradient(to bottom,transparent,rgba(4,4,4,.88));opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
 .badges{position:absolute;left:10px;top:10px;z-index:4;display:flex;align-items:center;gap:5px;pointer-events:none}
-.no,.multi{font:10px/1 var(--mono);letter-spacing:.06em;padding:5px 6px;border-radius:4px}
+.no,.multi,.heat{font:10px/1 var(--mono);letter-spacing:.06em;padding:5px 6px;border-radius:4px}
 .no{color:rgba(255,255,255,.9);background:rgba(8,8,8,.55)}
 .multi{background:var(--accent);color:var(--dark);font-weight:600}
+.heat{background:rgba(16,12,8,.74);border:1px solid oklch(0.80 0.075 80 / .45);color:var(--accent-2);font-weight:600}
 .peek{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;color:#f2eee7;font-size:11.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:0;transform:translateY(5px);transition:opacity .25s var(--ease),transform .25s var(--ease);text-shadow:0 1px 10px rgba(0,0,0,.65);pointer-events:none}
 .caption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 2px 0}
 .c-title{font-size:13px;line-height:1.5;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .18s}
@@ -410,7 +415,7 @@ dialog[open]{animation:dialogIn .22s var(--ease)}
   .card-acts{top:8px;right:8px;gap:4px}
   .fav-btn,.quick-copy{font-size:9.5px;padding:4px 6px}
   .badges{left:8px;top:8px;gap:3px}
-  .no,.multi{font-size:9px;padding:4px 5px}
+  .no,.multi,.heat{font-size:9px;padding:4px 5px}
   .mast-title{letter-spacing:-.02em}
   .listbar{padding:12px 0 10px;gap:10px}
 }
@@ -529,7 +534,11 @@ dialog[open]{animation:dialogIn .22s var(--ease)}
           <span class="ico" aria-hidden="true">↻</span>
           <span>换一批</span>
         </button>
-        <button type="button" class="sort-btn is-active" id="sortToggle" title="切换随机漫游 / 按收录顺序">随机漫游</button>
+        <div class="sort-seg" id="sortSeg" role="group" aria-label="排序方式">
+          <button type="button" class="sort-seg-btn is-active" data-sort="shuffle" aria-pressed="true" title="随机漫游">随机</button>
+          <button type="button" class="sort-seg-btn" data-sort="hot" aria-pressed="false" title="按热度从高到低排序">热度</button>
+          <button type="button" class="sort-seg-btn" data-sort="seq" aria-pressed="false" title="按收录顺序排序">顺序</button>
+        </div>
       </div>
     </div>
 
@@ -773,7 +782,7 @@ var searchCache = new WeakMap();
 var noteEl = byId('listNote');
 var exportFavBtn = byId('exportFavBtn');
 var reshuffleBtn = byId('reshuffleBtn');
-var sortToggleBtn = byId('sortToggle');
+var sortSegEl = byId('sortSeg');
 var state = {cat:'', sub:'', src:'', model:'', q:'', sort:'shuffle', tags:new Set(), visibleCount:PAGE_SIZE};
 var shuffleSeed = (Math.floor(Math.random() * 0x7fffffff) ^ (Date.now() & 0x7fffffff)) >>> 0;
 function nextSeed(){
@@ -807,7 +816,15 @@ function seededShuffle(arr, seed){
   return out;
 }
 function orderWorks(list){
-  if (state.sort === 'seq' || state.q.trim() || list.length < 2) return list;
+  if (list.length < 2) return list;
+  if (state.sort === 'hot') {
+    return list.slice().sort(function(a, b){
+      var lb = Number(b.likes || 0), la = Number(a.likes || 0);
+      if (lb !== la) return lb - la;
+      return (a.seq || 0) - (b.seq || 0);
+    });
+  }
+  if (state.sort === 'seq' || state.q.trim()) return list;
   // 全部视图下：首屏前 36 张优先从美女/写真/随手拍池中随机抽选，每次进来都养眼且不重样，后面全库自然混排
   if (!state.cat && !state.sub && !state.model) {
     var beauty = [], rest = [];
@@ -824,13 +841,15 @@ function orderWorks(list){
   return seededShuffle(list, shuffleSeed);
 }
 function syncSortUI(){
-  var isShuffle = state.sort !== 'seq';
-  if (sortToggleBtn) {
-    sortToggleBtn.textContent = isShuffle ? '随机漫游' : '按收录顺序';
-    sortToggleBtn.classList.toggle('is-active', isShuffle);
-    sortToggleBtn.setAttribute('aria-pressed', isShuffle ? 'true' : 'false');
+  if (sortSegEl) {
+    var btns = sortSegEl.querySelectorAll('button[data-sort]');
+    for (var i = 0; i < btns.length; i++) {
+      var active = btns[i].dataset.sort === state.sort;
+      btns[i].classList.toggle('is-active', active);
+      btns[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
   }
-  if (reshuffleBtn) reshuffleBtn.hidden = !!state.q.trim() || state.cat === FAV_CATEGORY;
+  if (reshuffleBtn) reshuffleBtn.hidden = state.sort !== 'shuffle' || !!state.q.trim() || state.cat === FAV_CATEGORY;
   if (exportFavBtn) exportFavBtn.hidden = state.cat !== FAV_CATEGORY || favSet.size === 0;
 }
 function syncFavModalBtn(){
@@ -869,10 +888,14 @@ function toggleFavorite(work, cardBtn){
     }
   }
   if (currentWork && currentWork.id === work.id) syncFavModalBtn();
-  var favTabCt = catsEl.querySelector('button[data-cat="' + FAV_CATEGORY + '"] .ct');
-  if (favTabCt) favTabCt.textContent = formatCount(favSet.size);
-  if (state.cat === FAV_CATEGORY) applyFilters();
-  else syncSortUI();
+  if (state.cat === FAV_CATEGORY) {
+    syncNavUI();
+    applyFilters();
+  } else {
+    var favTabCt = catsEl.querySelector('button[data-cat="' + FAV_CATEGORY + '"] .ct');
+    if (favTabCt) favTabCt.textContent = formatCount(favSet.size);
+    syncSortUI();
+  }
 }
 function exportFavorites(){
   if (!favIds.length) { showToast('收藏夹还是空的'); return; }
@@ -1124,11 +1147,11 @@ function availableSubcategories(category){
   for (var j = 0; j < list.length; j++) seen.set(list[j].name, (seen.get(list[j].name) || 0) + Number(list[j].count || 0));
   return Array.from(seen, function(item){ return {name:item[0], count:item[1]}; }).sort(function(a, b){ return b.count - a.count || a.name.localeCompare(b.name, 'zh'); });
 }
-function syncNavUI(){
+function syncNavUI(push){
   var catCounts = null;
   var subCounts = new Map();
   var modelCounts = new Map();
-  var useLive = openNanaState === 'ready' || state.src === 'curated';
+  var useLive = !OPENNANA_META || openNanaState === 'ready' || state.src === 'curated';
   if (useLive) {
     if (state.src) catCounts = new Map();
     var targetSrc = state.src;
@@ -1203,6 +1226,13 @@ function syncNavUI(){
     }
     modelEl.value = mList.some(function(x){ return x.name === state.model; }) ? state.model : '';
   }
+  // 扩展库加载完成前，临时选项可能不包含直链指定的筛选值。
+  var changed = useLive && (state.sub !== subEl.value || (modelEl && state.model !== modelEl.value));
+  if (changed) {
+    state.sub = subEl.value;
+    if (modelEl) state.model = modelEl.value;
+  }
+  if (push || changed) syncUrl(!!push);
 }
 function fillSubs(){ syncNavUI(); }
 function fillModels(){ syncNavUI(); }
@@ -1461,7 +1491,7 @@ function loadShard(slug){
       promptMap[id] = text;
       var w = workById.get(id);
       if (w) searchCache.delete(w);
-      if (groups.length && !hasNewHit && text && textMatchesGroups(text.toLowerCase(), groups)) hasNewHit = true;
+      if (groups.length && !hasNewHit && text && textMatchesGroups(w ? workText(w) : text.toLowerCase(), groups)) hasNewHit = true;
     }
     if (hasNewHit) scheduleShardRefresh();
   }).catch(function(err){
@@ -1550,6 +1580,12 @@ function cardFor(work, idx){
   badges.appendChild(no);
   var extraCount = Array.isArray(work.extraImages) ? work.extraImages.length : 0;
   if (extraCount) { var multi = document.createElement('span'); multi.className = 'multi'; multi.textContent = '+' + extraCount + ' 图'; badges.appendChild(multi); }
+  if (state.sort === 'hot' && work.likes > 0) {
+    var heat = document.createElement('span');
+    heat.className = 'heat';
+    heat.textContent = '♥ ' + formatCount(work.likes);
+    badges.appendChild(heat);
+  }
   media.appendChild(badges);
   if (work.excerpt) {
     var peek = document.createElement('span'); peek.className = 'peek';
@@ -1700,7 +1736,7 @@ function syncUrl(push){
   if (state.sub) url.searchParams.set('sub', state.sub);
   if (state.src) url.searchParams.set('src', state.src);
   if (state.model) url.searchParams.set('model', state.model);
-  if (state.sort === 'seq') url.searchParams.set('sort', 'seq');
+  if (state.sort === 'seq' || state.sort === 'hot') url.searchParams.set('sort', state.sort);
   if (state.tags.size) url.searchParams.set('tags', Array.from(state.tags).join(','));
   var next = url.pathname + (url.search ? url.search : '') + url.hash;
   if (next === window.location.pathname + window.location.search + window.location.hash) return;
@@ -1714,10 +1750,10 @@ function readUrl(){
   state.src = (wantedSrc === 'curated' || wantedSrc === 'opennana') ? wantedSrc : '';
   var wantedCat = params.get('cat') || '';
   state.cat = wantedCat === 'fav' ? FAV_CATEGORY : (CATS.some(function(item){ return item.name === wantedCat; }) ? wantedCat : '');
-  var wantedSub = params.get('sub') || '';
-  state.sub = availableSubcategories(state.cat).some(function(item){ return item.name === wantedSub; }) ? wantedSub : '';
+  state.sub = params.get('sub') || '';
   state.model = params.get('model') || '';
-  state.sort = params.get('sort') === 'seq' ? 'seq' : 'shuffle';
+  var wantedSort = params.get('sort') || '';
+  state.sort = (wantedSort === 'seq' || wantedSort === 'hot') ? wantedSort : 'shuffle';
   state.tags.clear();
   if (state.cat === SEXY_CATEGORY) {
     var valid = new Set();
@@ -2408,16 +2444,17 @@ function loadOpenNanaExpansion(){
       var base = baseFilter();
       renderFacetPanel(base);
       var matchedFull = state.cat === SEXY_CATEGORY ? base.filter(selectedTagsMatch) : base;
-      if (prevCount === 0 || state.src === 'opennana' || state.model || state.q.trim() || state.cat === FAV_CATEGORY) {
-        filteredWorks = orderWorks(matchedFull);
+      var orderedFull = orderWorks(matchedFull);
+      var hotTopChanged = state.sort === 'hot' && prevCount > 0 && orderedFull.length > 0 && orderedFull.slice(0, Math.min(prevCount, orderedFull.length)).some(function(w, idx){ return filteredWorks[idx] !== w; });
+      if (prevCount === 0 || state.src === 'opennana' || state.model || state.q.trim() || state.cat === FAV_CATEGORY || hotTopChanged) {
+        filteredWorks = orderedFull;
         state.visibleCount = PAGE_SIZE;
         renderGrid(true);
       } else {
-        // 保留已渲染的首屏卡片不动（零闪屏），把新接入的 OpenNana 混排到后续队列中
+        // 保留已渲染的首屏卡片不动（零闪屏），把新接入的扩展图混排到后续队列中
         var kept = filteredWorks.slice(0, prevCount);
         var keptIds = new Set();
         for (var ki = 0; ki < kept.length; ki++) keptIds.add(kept[ki].id);
-        var orderedFull = orderWorks(matchedFull);
         var tailRest = [];
         for (var oi = 0; oi < orderedFull.length; oi++) {
           if (!keptIds.has(orderedFull[oi].id)) tailRest.push(orderedFull[oi]);
@@ -2541,13 +2578,13 @@ catsEl.addEventListener('click', function(event){
   if (nextCat === state.cat && !state.sub && !state.tags.size) return;
   state.cat = nextCat;
   state.sub = ''; state.tags.clear();
-  syncNavUI(); syncUrl(true); applyFilters();
+  syncNavUI(true); applyFilters();
   queuePromptSearch();
 });
 if (srcEl) srcEl.addEventListener('change', function(event){
   state.src = event.target.value;
   state.sub = '';
-  syncNavUI(); syncUrl(true); applyFilters();
+  syncNavUI(true); applyFilters();
   queuePromptSearch();
 });
 subEl.addEventListener('change', function(event){ state.sub = event.target.value; syncUrl(true); applyFilters(); });
@@ -2577,7 +2614,7 @@ resetEl.addEventListener('click', function(){
   qEl.value = ''; qclearEl.hidden = true;
   if (srcEl) srcEl.value = '';
   if (modelEl) modelEl.value = '';
-  cancelIrrelevantShards(); syncNavUI(); syncUrl(true); applyFilters(); qEl.focus();
+  cancelIrrelevantShards(); syncNavUI(true); applyFilters(); qEl.focus();
 });
 randomEl.addEventListener('click', function(){
   randomEl.classList.add('is-spin');
@@ -2596,9 +2633,17 @@ if (reshuffleBtn) reshuffleBtn.addEventListener('click', function(){
   syncUrl(false);
   applyFilters();
 });
-if (sortToggleBtn) sortToggleBtn.addEventListener('click', function(){
-  state.sort = state.sort === 'seq' ? 'shuffle' : 'seq';
-  if (state.sort === 'shuffle') nextSeed();
+if (sortSegEl) sortSegEl.addEventListener('click', function(event){
+  var btn = event.target.closest('button[data-sort]');
+  if (!btn) return;
+  var nextSort = btn.dataset.sort;
+  if (!nextSort) return;
+  if (nextSort === state.sort) {
+    if (nextSort === 'shuffle') { nextSeed(); applyFilters(); }
+    return;
+  }
+  state.sort = nextSort;
+  if (nextSort === 'shuffle') nextSeed();
   syncUrl(true);
   applyFilters();
 });
